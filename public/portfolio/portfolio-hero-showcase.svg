@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 800 550" fill="none">
+  <defs>
+    <linearGradient id="scene" x1="30" y1="25" x2="765" y2="530" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D7EDFF"/>
+      <stop offset=".48" stop-color="#E9F4FF"/>
+      <stop offset="1" stop-color="#D8DDFB"/>
+    </linearGradient>
+    <radialGradient id="cyanGlow" cx="0" cy="0" r="1" gradientTransform="matrix(460 300 -260 400 160 185)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A6E7FF" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#B9E6FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="violetGlow" cx="0" cy="0" r="1" gradientTransform="matrix(-420 280 -260 -390 770 175)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C8B8FF" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#B7A1FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="desk" x1="400" y1="396" x2="400" y2="550" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FAFCFF"/>
+      <stop offset=".55" stop-color="#EEF4FF"/>
+      <stop offset="1" stop-color="#D9E5FB"/>
+    </linearGradient>
+    <linearGradient id="laptopBase" x1="380" y1="423" x2="380" y2="458" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FBFF"/>
+      <stop offset=".48" stop-color="#CAD6E8"/>
+      <stop offset=".72" stop-color="#F5F8FD"/>
+      <stop offset="1" stop-color="#AAB9D0"/>
+    </linearGradient>
+    <linearGradient id="tabletBezel" x1="600" y1="125" x2="610" y2="435" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F9FBFF"/>
+      <stop offset="1" stop-color="#C6D3E5"/>
+    </linearGradient>
+    <linearGradient id="blueScreen" x1="180" y1="280" x2="390" y2="405" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DDF5FF"/>
+      <stop offset="1" stop-color="#A7CBF6"/>
+    </linearGradient>
+    <linearGradient id="plantLeaf" x1="85" y1="170" x2="88" y2="330" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9DE989"/>
+      <stop offset=".55" stop-color="#43B76D"/>
+      <stop offset="1" stop-color="#19724D"/>
+    </linearGradient>
+    <filter id="deviceShadow" x="-35%" y="-35%" width="180%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="10"/>
+      <feOffset dy="12"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".28"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softShadow" x="-50%" y="-50%" width="200%" height="220%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
+      <feOffset dy="8"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".18"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="tabletScreen">
+      <rect x="493" y="146" width="206" height="274" rx="10"/>
+    </clipPath>
+    <clipPath id="laptopScreen">
+      <rect x="145" y="171" width="428" height="247" rx="8"/>
+    </clipPath>
+    <clipPath id="phoneScreen">
+      <rect x="671" y="300" width="66" height="135" rx="10"/>
+    </clipPath>
+  </defs>
+
+  <rect width="800" height="550" fill="url(#scene)"/>
+  <rect width="800" height="550" fill="url(#cyanGlow)"/>
+  <rect width="800" height="550" fill="url(#violetGlow)"/>
+  <circle cx="127" cy="118" r="115" fill="#FFF" fill-opacity=".22"/>
+  <circle cx="697" cy="224" r="145" fill="#FFF" fill-opacity=".16"/>
+  <path d="M0 405c141-21 265-16 397 0 132 16 257 12 403-12v157H0V405Z" fill="url(#desk)"/>
+  <path d="M0 405c147-19 272-16 401 1 124 16 255 12 399-13" stroke="#FFF" stroke-opacity=".86" stroke-width="3"/>
+  <path d="M0 468c164-13 302-8 447 11 124 16 234 12 353-4" stroke="#FFF" stroke-opacity=".3" stroke-width="2"/>
+
+  <ellipse cx="92" cy="416" rx="77" ry="17" fill="#344F83" fill-opacity=".13"/>
+  <ellipse cx="602" cy="447" rx="155" ry="22" fill="#344F83" fill-opacity=".15"/>
+  <ellipse cx="378" cy="451" rx="263" ry="19" fill="#344F83" fill-opacity=".14"/>
+
+  <g stroke-linecap="round">
+    <path d="M77 349c-2-63-4-108-23-160M80 349c10-60 31-111 67-148M80 349c-3-72 7-124 8-169M80 349c-22-47-44-82-68-104M81 349c16-49 18-88 13-132" stroke="#27704F" stroke-width="4"/>
+    <path d="M54 211c-29-4-47-24-43-53 28 3 49 19 51 46 2-26 14-50 39-60 9 28-4 53-30 66" fill="url(#plantLeaf)" stroke="#2B8D58" stroke-width="2"/>
+    <path d="M73 229c-29-13-36-41-22-65 25 12 38 35 28 60 12-24 33-40 61-36-3 29-24 47-53 49" fill="url(#plantLeaf)" stroke="#287F52" stroke-width="2"/>
+    <path d="M81 207c-17-26-10-53 13-69 18 21 20 47 1 68 21-17 47-22 69-7-14 26-40 35-66 22" fill="url(#plantLeaf)" stroke="#247A50" stroke-width="2"/>
+    <path d="M63 270c-32-5-49-26-42-55 28 5 47 24 44 50 6-27 23-48 51-51 3 30-14 52-44 58" fill="url(#plantLeaf)" stroke="#287F52" stroke-width="2"/>
+    <path d="M92 272c-4-30 13-52 43-56 8 27-3 51-29 62 28-9 54-3 69 21-22 18-50 15-71-7" fill="url(#plantLeaf)" stroke="#247A50" stroke-width="2"/>
+    <path d="M71 310c-28-14-35-41-20-64 25 12 38 36 27 60 13-24 35-37 61-30-6 28-29 43-58 41" fill="url(#plantLeaf)" stroke="#247A50" stroke-width="2"/>
+  </g>
+  <path d="M38 332h80l-8 69c-1 8-7 13-15 13H61c-8 0-14-5-15-13l-8-69Z" fill="#D9E7F1"/>
+  <path d="M38 332h80l-2 16H40l-2-16Z" fill="#F7FAFF"/>
+  <path d="M48 401h60" stroke="#B9D0D6" stroke-width="3"/>
+
+  <g transform="rotate(4 600 280)" filter="url(#deviceShadow)">
+    <rect x="478" y="126" width="245" height="310" rx="20" fill="url(#tabletBezel)" stroke="#D3DDEC" stroke-width="2"/>
+    <rect x="493" y="146" width="206" height="274" rx="10" fill="#F7FAFF"/>
+    <g clip-path="url(#tabletScreen)">
+      <rect x="493" y="146" width="206" height="274" fill="#F7FAFF"/>
+      <rect x="493" y="146" width="206" height="32" fill="#FFF"/>
+      <circle cx="509" cy="162" r="5" fill="#3475D8"/>
+      <text x="520" y="166" fill="#17345F" font-family="Arial, sans-serif" font-size="8" font-weight="700">PANACEA</text>
+      <path d="M640 162h37" stroke="#9DAEC9" stroke-width="4" stroke-linecap="round"/>
+      <text x="507" y="197" fill="#17345F" font-family="Arial, sans-serif" font-size="10" font-weight="700">Project Analytics</text>
+      <rect x="506" y="207" width="58" height="41" rx="6" fill="#E8F1FF"/>
+      <rect x="570" y="207" width="58" height="41" rx="6" fill="#EAF8FF"/>
+      <rect x="634" y="207" width="53" height="41" rx="6" fill="#F0ECFF"/>
+      <text x="512" y="221" fill="#6B7E9A" font-family="Arial, sans-serif" font-size="5">PROJECTS</text>
+      <text x="512" y="239" fill="#17345F" font-family="Arial, sans-serif" font-size="12" font-weight="700">24</text>
+      <text x="576" y="221" fill="#6B7E9A" font-family="Arial, sans-serif" font-size="5">IN PROGRESS</text>
+      <text x="576" y="239" fill="#17345F" font-family="Arial, sans-serif" font-size="12" font-weight="700">18</text>
+      <text x="640" y="221" fill="#6B7E9A" font-family="Arial, sans-serif" font-size="5">COMPLETED</text>
+      <text x="640" y="239" fill="#17345F" font-family="Arial, sans-serif" font-size="12" font-weight="700">06</text>
+      <rect x="506" y="257" width="181" height="93" rx="7" fill="#FFF" stroke="#E3EAF4"/>
+      <path d="M517 329h159" stroke="#E7EDF5" stroke-width="1"/>
+      <path d="M517 310h159M517 291h159M517 272h159" stroke="#EEF2F8" stroke-width="1"/>
+      <path d="m520 318 24-19 22 9 24-21 24 8 22-18 25 6" stroke="#3479DB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="m520 323 24-10 22 5 24-17 24 4 22-11 25 4" stroke="#33B9CF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="506" y="360" width="181" height="48" rx="7" fill="#FFF" stroke="#E3EAF4"/>
+      <path d="M520 395v-18M540 395v-28M560 395v-14M580 395v-24M600 395v-32M620 395v-19M640 395v-26M660 395v-15" stroke="#4E8DE2" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="711" cy="280" r="3" fill="#8C9BB2"/>
+    </g>
+  </g>
+
+  <g filter="url(#deviceShadow)">
+    <rect x="126" y="157" width="460" height="276" rx="17" fill="#26354D" stroke="#B6C5D8" stroke-width="2"/>
+    <rect x="145" y="171" width="428" height="247" rx="8" fill="#FFF"/>
+    <g clip-path="url(#laptopScreen)">
+      <rect x="145" y="171" width="428" height="247" fill="#FFF"/>
+      <rect x="145" y="171" width="428" height="31" fill="#FFF"/>
+      <circle cx="163" cy="186" r="7" fill="#2B75CE"/>
+      <path d="M160 186h6M163 183v6" stroke="#FFF" stroke-width="1.5" stroke-linecap="round"/>
+      <text x="174" y="190" fill="#15345E" font-family="Arial, sans-serif" font-size="8" font-weight="700">Panacea</text>
+      <text x="310" y="190" fill="#506684" font-family="Arial, sans-serif" font-size="6">Home</text>
+      <text x="345" y="190" fill="#506684" font-family="Arial, sans-serif" font-size="6">Services</text>
+      <text x="389" y="190" fill="#506684" font-family="Arial, sans-serif" font-size="6">Portfolio</text>
+      <text x="435" y="190" fill="#506684" font-family="Arial, sans-serif" font-size="6">Contact</text>
+      <rect x="500" y="181" width="54" height="13" rx="6.5" fill="#3477DB"/>
+      <text x="510" y="190" fill="#FFF" font-family="Arial, sans-serif" font-size="5" font-weight="700">Get Started</text>
+      <text x="174" y="244" fill="#16345E" font-family="Arial, sans-serif" font-size="19" font-weight="700">Modern Web Solutions</text>
+      <text x="174" y="267" fill="#16345E" font-family="Arial, sans-serif" font-size="19" font-weight="700">For Growing Businesses</text>
+      <path d="M174 283h172" stroke="#93A5C0" stroke-width="4" stroke-linecap="round"/>
+      <path d="M174 294h154" stroke="#B7C4D8" stroke-width="4" stroke-linecap="round"/>
+      <path d="M174 305h145" stroke="#B7C4D8" stroke-width="4" stroke-linecap="round"/>
+      <rect x="174" y="322" width="76" height="20" rx="10" fill="#674DE0"/>
+      <text x="191" y="335" fill="#FFF" font-family="Arial, sans-serif" font-size="6" font-weight="700">Get Started</text>
+      <rect x="258" y="322" width="58" height="20" rx="10" fill="#F0F5FD" stroke="#DDE7F4"/>
+      <path d="M271 332h31" stroke="#5C7394" stroke-width="2" stroke-linecap="round"/>
+      <path d="M348 215h205v151H348z" fill="url(#blueScreen)"/>
+      <path d="M348 352c35-30 61-21 88-51 34 22 58 16 91-25 11 17 22 27 26 29v61H348v-14Z" fill="#8DC2F1" fill-opacity=".72"/>
+      <path d="M348 369c46-29 83-23 119-47 34 19 69 20 103-10v54H348v3Z" fill="#779DDD" fill-opacity=".72"/>
+      <circle cx="390" cy="252" r="18" fill="#FFF" fill-opacity=".42"/>
+      <path d="M145 397h428" stroke="#D9E3F0"/>
+    </g>
+    <circle cx="356" cy="163" r="2" fill="#94A4BC"/>
+  </g>
+  <path d="M127 431h458l48 16c5 2 4 8-2 9H104c-5-1-7-6-3-9l26-16Z" fill="url(#laptopBase)" stroke="#B5C2D3" stroke-width="1.2"/>
+  <path d="M127 431h458l18 7H118l9-7Z" fill="#EEF3FB"/>
+  <path d="M286 438h132l-13 9h-107l-12-9Z" fill="#AEBBD0" fill-opacity=".72"/>
+  <g fill="#7B8DA8" fill-opacity=".55">
+    <rect x="153" y="438" width="18" height="2.5" rx="1"/><rect x="177" y="438" width="18" height="2.5" rx="1"/>
+    <rect x="201" y="438" width="18" height="2.5" rx="1"/><rect x="225" y="438" width="18" height="2.5" rx="1"/>
+    <rect x="249" y="438" width="18" height="2.5" rx="1"/><rect x="441" y="438" width="18" height="2.5" rx="1"/>
+    <rect x="465" y="438" width="18" height="2.5" rx="1"/><rect x="489" y="438" width="18" height="2.5" rx="1"/>
+    <rect x="513" y="438" width="18" height="2.5" rx="1"/><rect x="537" y="438" width="18" height="2.5" rx="1"/>
+  </g>
+
+  <g transform="rotate(-5 704 359)" filter="url(#deviceShadow)">
+    <rect x="662" y="281" width="84" height="163" rx="18" fill="#1C2940" stroke="#D4DDE9" stroke-width="2"/>
+    <rect x="671" y="300" width="66" height="135" rx="10" fill="#F8FAFE"/>
+    <g clip-path="url(#phoneScreen)">
+      <rect x="671" y="300" width="66" height="135" fill="#F8FAFE"/>
+      <rect x="671" y="300" width="66" height="19" fill="#FFF"/>
+      <text x="677" y="312" fill="#24466F" font-family="Arial, sans-serif" font-size="5" font-weight="700">9:41</text>
+      <rect x="698" y="304" width="19" height="4" rx="2" fill="#1E2B42"/>
+      <circle cx="726" cy="309" r="2" fill="#5292E5"/>
+      <text x="677" y="332" fill="#17365F" font-family="Arial, sans-serif" font-size="7" font-weight="700">Panacea</text>
+      <text x="677" y="344" fill="#627692" font-family="Arial, sans-serif" font-size="4.5">Digital services</text>
+      <rect x="676" y="352" width="56" height="28" rx="5" fill="#DFEEFF"/>
+      <path d="M679 373c8-8 15-8 22-2 7-8 15-9 28-2v11h-50v-7Z" fill="#7CB5EF"/>
+      <rect x="676" y="387" width="25" height="20" rx="4" fill="#FFF" stroke="#E2E9F3"/>
+      <rect x="707" y="387" width="25" height="20" rx="4" fill="#FFF" stroke="#E2E9F3"/>
+      <circle cx="688" cy="394" r="4" fill="#58A9DD"/>
+      <circle cx="719" cy="394" r="4" fill="#8875E8"/>
+      <path d="M682 402h13M713 402h13" stroke="#7186A2" stroke-width="1.5" stroke-linecap="round"/>
+      <rect x="676" y="414" width="56" height="13" rx="4" fill="#3877D6"/>
+      <path d="M690 420h28" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

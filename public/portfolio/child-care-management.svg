@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#be185d"/><stop offset="100%" stop-color="#ec4899"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="1000" cy="120" r="200" fill="#fbbf24" opacity="0.18"/>
+  <circle cx="200" cy="680" r="240" fill="#f472b6" opacity="0.15"/>
+  <!-- house -->
+  <polygon points="600,220 820,360 380,360" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+  <rect x="400" y="360" width="400" height="260" rx="8" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+  <rect x="560" y="470" width="80" height="150" rx="6" fill="rgba(255,255,255,0.2)"/>
+  <rect x="430" y="390" width="90" height="70" rx="6" fill="#fbbf24" opacity="0.7"/>
+  <rect x="680" y="390" width="90" height="70" rx="6" fill="#22d3ee" opacity="0.7"/>
+  <!-- heart -->
+  <path d="M600 300 C590 285 565 285 565 310 C565 335 600 360 600 360 C600 360 635 335 635 310 C635 285 610 285 600 300 Z" fill="#ffffff" opacity="0.9"/>
+  <!-- children icons -->
+  <circle cx="470" cy="520" r="28" fill="#fbbf24"/>
+  <rect x="456" y="548" width="28" height="40" rx="8" fill="#fbbf24" opacity="0.8"/>
+  <circle cx="730" cy="520" r="28" fill="#22d3ee"/>
+  <rect x="716" y="548" width="28" height="40" rx="8" fill="#22d3ee" opacity="0.8"/>
+  <!-- management panel -->
+  <rect x="900" y="200" width="240" height="260" rx="16" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.25)"/>
+  <rect x="920" y="220" width="200" height="14" rx="7" fill="rgba(255,255,255,0.3)"/>
+  <rect x="920" y="250" width="160" height="10" rx="5" fill="rgba(255,255,255,0.15)"/>
+  <rect x="920" y="280" width="200" height="14" rx="7" fill="rgba(255,255,255,0.3)"/>
+  <rect x="920" y="310" width="140" height="10" rx="5" fill="rgba(255,255,255,0.15)"/>
+  <rect x="920" y="340" width="200" height="14" rx="7" fill="rgba(255,255,255,0.3)"/>
+  <rect x="920" y="370" width="180" height="10" rx="5" fill="rgba(255,255,255,0.15)"/>
+  <rect x="920" y="410" width="200" height="30" rx="8" fill="#fbbf24"/>
+</svg>

@@ -1,0 +1,524 @@
+"use client";
+
+import React, {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from "react";
+import Image from "next/image";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useReducedMotion,
+  type PanInfo,
+} from "framer-motion";
+import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
+import {
+  CLIENT_TESTIMONIALS,
+  type ClientTestimonial,
+} from "@/data/clientTestimonials";
+import LightWaveDesign from "@/components/fx/LightWaveDesign";
+import styles from "./ClientTestimonials.module.css";
+
+const ease = [0.22, 1, 0.36, 1] as const;
+const SWIPE_THRESHOLD = 60;
+const AUTOPLAY_MS = 3000;
+
+const VIDEO_TESTIMONIALS = CLIENT_TESTIMONIALS.filter(
+  (item): item is ClientTestimonial & { videoUrl: string } =>
+    item.type === "video" && Boolean(item.videoUrl),
+);
+
+const PARTICLES = [
+  { left: "12%", size: 3, color: "rgba(56, 189, 248, 0.38)", delay: "0s" },
+  { left: "28%", size: 2.5, color: "rgba(201, 150, 58, 0.32)", delay: "1.4s" },
+  { left: "46%", size: 3, color: "rgba(129, 140, 248, 0.34)", delay: "0.6s" },
+  { left: "64%", size: 2.5, color: "rgba(251, 113, 133, 0.28)", delay: "2.1s" },
+  { left: "82%", size: 3, color: "rgba(56, 189, 248, 0.28)", delay: "1.8s" },
+] as const;
+
+function wrapIndex(value: number, length: number) {
+  return (value + length) % length;
+}
+
+function VideoCard({
+  item,
+  featured = false,
+  onPlay,
+  reduced,
+  delay = 0,
+  inView,
+  direction = 0,
+}: {
+  item: ClientTestimonial;
+  featured?: boolean;
+  onPlay: () => void;
+  reduced: boolean;
+  delay?: number;
+  inView: boolean;
+  direction?: number;
+}) {
+  const slideX = direction > 0 ? 48 : direction < 0 ? -48 : 0;
+  return (
+    <motion.article
+      className={`${styles.card} ${featured ? styles.cardFeatured : styles.cardSide}`}
+      initial={reduced ? false : { opacity: 0, y: 28 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.55, delay: reduced ? 0 : delay, ease }}
+    >
+      <span className={styles.cardGlow} aria-hidden />
+      <button
+        type="button"
+        className={styles.videoHit}
+        onClick={onPlay}
+        aria-label={`Play video testimonial from ${item.name}`}
+      >
+        <span className={styles.media}>
+          <AnimatePresence initial={false}>
+            {item.thumbnail && (
+              <motion.span
+                key={item.id}
+                className={styles.thumbLayer}
+                initial={reduced || slideX === 0 ? false : { opacity: 0, x: slideX }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={reduced || slideX === 0 ? { opacity: 0 } : { opacity: 0, x: -slideX }}
+                transition={{ duration: 0.45, ease }}
+              >
+                <Image
+                  src={item.thumbnail}
+                  alt=""
+                  fill
+                  sizes={
+                    featured
+                      ? "(max-width: 767px) 92vw, (max-width: 1099px) 48vw, 560px"
+                      : "(max-width: 767px) 92vw, (max-width: 1099px) 28vw, 320px"
+                  }
+                  className={styles.thumb}
+                  priority={featured}
+                />
+              </motion.span>
+            )}
+          </AnimatePresence>
+          <span className={styles.overlay} aria-hidden />
+          <span className={styles.playWrap} aria-hidden>
+            <span className={styles.playPulse} />
+            <span className={styles.playBtn}>
+              <Play size={featured ? 26 : 18} fill="currentColor" strokeWidth={0} />
+            </span>
+          </span>
+          <span className={styles.credit}>
+            <AnimatePresence initial={false}>
+              <motion.span
+                key={item.id}
+                className={styles.creditInner}
+                initial={reduced ? false : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.28, ease }}
+              >
+                <span className={styles.creditName}>{item.name}</span>
+                <span className={styles.creditMeta}>
+                  {item.role}, {item.company}
+                </span>
+              </motion.span>
+            </AnimatePresence>
+          </span>
+        </span>
+      </button>
+    </motion.article>
+  );
+}
+
+function VideoModal({
+  item,
+  onClose,
+  reduced,
+}: {
+  item: ClientTestimonial;
+  onClose: () => void;
+  reduced: boolean;
+}) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    closeRef.current?.focus();
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [onClose]);
+
+  return (
+    <motion.div
+      className={styles.modalBackdrop}
+      role="presentation"
+      onClick={onClose}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: reduced ? 0 : 0.28 }}
+    >
+      <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Video testimonial from ${item.name}`}
+        className={styles.modal}
+        onClick={(e) => e.stopPropagation()}
+        initial={reduced ? false : { opacity: 0, y: 18, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={reduced ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.98 }}
+        transition={{ duration: reduced ? 0 : 0.38, ease }}
+      >
+        <button
+          ref={closeRef}
+          type="button"
+          className={styles.modalClose}
+          onClick={onClose}
+          aria-label="Close video"
+        >
+          <X size={18} />
+        </button>
+        {item.videoUrl && (
+          <video
+            className={styles.modalVideo}
+            src={item.videoUrl}
+            poster={item.thumbnail}
+            controls
+            autoPlay
+            playsInline
+          />
+        )}
+      </motion.div>
+    </motion.div>
+  );
+}
+
+export default function ClientTestimonials() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const inView = useInView(sectionRef, { once: true, margin: "-10%" });
+  const headingInView = useInView(headingRef, { once: false, amount: 0.25 });
+  const onScreen = useInView(sectionRef, { amount: 0.35 });
+  const reduced = useReducedMotion() ?? false;
+  const headingVisible = headingInView || reduced;
+  const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState(0);
+  const [videoOpen, setVideoOpen] = useState<ClientTestimonial | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [pageHidden, setPageHidden] = useState(false);
+  const count = VIDEO_TESTIMONIALS.length;
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  const go = useCallback(
+    (nextIndex: number) => {
+      if (!count) return;
+      const wrapped = wrapIndex(nextIndex, count);
+      if (wrapped === index) return;
+      const forward = wrapIndex(wrapped - index, count) <= count / 2;
+      setDirection(forward ? 1 : -1);
+      setIndex(wrapped);
+    },
+    [index, count],
+  );
+
+  const next = useCallback(() => go(index + 1), [go, index]);
+  const prev = useCallback(() => go(index - 1), [go, index]);
+
+  useEffect(() => {
+    const onVisibility = () => setPageHidden(document.hidden);
+    onVisibility();
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  useEffect(() => {
+    if (reduced || paused || pageHidden || videoOpen || !onScreen || count < 2) return;
+    const id = window.setTimeout(() => {
+      setDirection(1);
+      setIndex((current) => wrapIndex(current + 1, count));
+    }, AUTOPLAY_MS);
+    return () => window.clearTimeout(id);
+  }, [reduced, paused, pageHidden, videoOpen, onScreen, count, index]);
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      next();
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      prev();
+    }
+  };
+
+  const onDragEnd = (_: unknown, info: PanInfo) => {
+    if (info.offset.x < -SWIPE_THRESHOLD || info.velocity.x < -400) next();
+    else if (info.offset.x > SWIPE_THRESHOLD || info.velocity.x > 400) prev();
+  };
+
+  if (!count) return null;
+
+  const featured = VIDEO_TESTIMONIALS[index];
+  const prevItem = VIDEO_TESTIMONIALS[wrapIndex(index - 1, count)];
+  const nextItem = VIDEO_TESTIMONIALS[wrapIndex(index + 1, count)];
+  const showTrio = !isMobile && count >= 3;
+  const showDuo = !isMobile && count === 2;
+  const duoOther = count === 2 ? VIDEO_TESTIMONIALS[1 - index] : null;
+
+  const slideVariants = {
+    enter: (d: number) =>
+      reduced ? { opacity: 0 } : { opacity: 0, x: d > 0 ? 40 : -40 },
+    center: { opacity: 1, x: 0 },
+    exit: (d: number) =>
+      reduced ? { opacity: 0 } : { opacity: 0, x: d > 0 ? -40 : 40 },
+  };
+
+  return (
+    <section
+      ref={sectionRef}
+      className={styles.section}
+      aria-labelledby="client-testimonials-heading"
+    >
+      <LightWaveDesign variant="b" />
+      <div className={styles.bg} aria-hidden>
+        <div className={styles.noise} />
+        <div className={styles.grid} />
+        <div className={styles.goldOrb} />
+        <div className={styles.cyanOrb} />
+        <div className={styles.violetOrb} />
+        <div className={styles.roseOrb} />
+        {PARTICLES.map((p) => (
+          <span
+            key={p.left}
+            className={styles.particle}
+            style={{
+              left: p.left,
+              width: p.size,
+              height: p.size,
+              background: p.color,
+              animationDelay: p.delay,
+            }}
+          />
+        ))}
+      </div>
+
+      <div className={styles.wrap}>
+        <header className={styles.header}>
+          <motion.h2
+            ref={headingRef}
+            id="client-testimonials-heading"
+            className={`${styles.heading} ${
+              headingInView && !reduced ? styles.headingVisible : ""
+            }`}
+            initial={reduced ? false : { opacity: 0, y: 18, filter: "blur(6px)" }}
+            animate={
+              headingVisible
+                ? { opacity: 1, y: 0, filter: "blur(0px)" }
+                : { opacity: 0, y: 18, filter: "blur(6px)" }
+            }
+            transition={{
+              duration: headingInView ? 0.75 : 0.2,
+              delay: headingInView && !reduced ? 0.12 : 0,
+              ease,
+            }}
+          >
+            What Our <span className={styles.headingAccent}>Clients Say</span>
+          </motion.h2>
+          <motion.span
+            className={styles.headingRule}
+            aria-hidden
+            initial={reduced ? false : { opacity: 0, scaleX: 0.4 }}
+            animate={inView ? { opacity: 1, scaleX: 1 } : {}}
+            transition={{ duration: 0.55, delay: reduced ? 0 : 0.18, ease }}
+          />
+          <motion.p
+            className={styles.lede}
+            initial={reduced ? false : { opacity: 0, y: 14 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.55, delay: reduced ? 0 : 0.22, ease }}
+          >
+            Real experiences. Real results. Trusted by businesses that chose to
+            build with us.
+          </motion.p>
+        </header>
+
+        <div
+          className={styles.stage}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+              setPaused(false);
+            }
+          }}
+        >
+          <div
+            className={styles.carousel}
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Client testimonial videos"
+            onKeyDown={onKeyDown}
+            tabIndex={0}
+          >
+            {count > 1 && (
+              <>
+                <div className={`${styles.nav} ${styles.navPrev}`}>
+                  <button
+                    type="button"
+                    className={styles.navBtn}
+                    onClick={prev}
+                    aria-label="Previous testimonial video"
+                  >
+                    <ChevronLeft size={20} className={styles.navIcon} />
+                  </button>
+                </div>
+                <div className={`${styles.nav} ${styles.navNext}`}>
+                  <button
+                    type="button"
+                    className={styles.navBtn}
+                    onClick={next}
+                    aria-label="Next testimonial video"
+                  >
+                    <ChevronRight size={20} className={styles.navIcon} />
+                  </button>
+                </div>
+              </>
+            )}
+            <p className={styles.srOnly}>
+              Use arrow keys, swipe, or navigation buttons to browse client
+              testimonial videos.
+            </p>
+            <p className={styles.srOnly} aria-live="polite" aria-atomic="true">
+              Showing video {index + 1} of {count}: {featured.name}
+            </p>
+
+            {isMobile ? (
+              <AnimatePresence mode="wait" custom={direction}>
+                <motion.div
+                  key={featured.id}
+                  className={styles.mobileTrack}
+                  custom={direction}
+                  variants={slideVariants}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  transition={{ duration: reduced ? 0.15 : 0.42, ease }}
+                  drag="x"
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.18}
+                  onDragEnd={onDragEnd}
+                >
+                  <VideoCard
+                    item={featured}
+                    featured
+                    onPlay={() => setVideoOpen(featured)}
+                    reduced={reduced}
+                    inView={inView}
+                    direction={direction}
+                  />
+                </motion.div>
+              </AnimatePresence>
+            ) : (
+              <div className={`${styles.showcase} ${showDuo ? styles.showcaseDuo : ""}`}>
+                {showTrio && (
+                  <VideoCard
+                    key="slot-prev"
+                    item={prevItem}
+                    onPlay={() => setVideoOpen(prevItem)}
+                    reduced={reduced}
+                    delay={0.08}
+                    inView={inView}
+                    direction={direction}
+                  />
+                )}
+                {showDuo && duoOther && (
+                  <VideoCard
+                    key="slot-other"
+                    item={duoOther}
+                    onPlay={() => setVideoOpen(duoOther)}
+                    reduced={reduced}
+                    delay={0.08}
+                    inView={inView}
+                    direction={direction}
+                  />
+                )}
+                <VideoCard
+                  key="slot-featured"
+                  item={featured}
+                  featured
+                  onPlay={() => setVideoOpen(featured)}
+                  reduced={reduced}
+                  delay={0.16}
+                  inView={inView}
+                  direction={direction}
+                />
+                {showTrio && (
+                  <VideoCard
+                    key="slot-next"
+                    item={nextItem}
+                    onPlay={() => setVideoOpen(nextItem)}
+                    reduced={reduced}
+                    delay={0.24}
+                    inView={inView}
+                    direction={direction}
+                  />
+                )}
+              </div>
+            )}
+          </div>
+
+          <p className={styles.caption}>
+            <span className={styles.captionName}>{featured.name}</span>
+            <span className={styles.captionMeta}>
+              {featured.role}, {featured.company}
+            </span>
+          </p>
+
+          {count > 1 && (
+            <div className={styles.pagination} role="tablist" aria-label="Testimonial videos">
+              {VIDEO_TESTIMONIALS.map((item, i) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  className={styles.dotBtn}
+                  aria-label={`Show video from ${item.name}`}
+                  aria-selected={i === index}
+                  onClick={() => go(i)}
+                >
+                  <span className={`${styles.dot} ${i === index ? styles.dotActive : ""}`} />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {videoOpen && (
+          <VideoModal
+            item={videoOpen}
+            onClose={() => setVideoOpen(null)}
+            reduced={reduced}
+          />
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}

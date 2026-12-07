@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+  <rect width="1200" height="760" fill="#fdf2f8"/>
+  <rect x="0" y="0" width="1200" height="72" fill="#be185d"/>
+  <text x="40" y="46" font-family="Arial" font-size="22" font-weight="900" fill="#ffffff">Child Care Management</text>
+  <rect x="900" y="20" width="120" height="32" rx="8" fill="#ec4899"/>
+  <text x="925" y="42" font-family="Arial" font-size="12" font-weight="700" fill="#ffffff">Dashboard</text>
+  <rect x="1040" y="20" width="120" height="32" rx="8" fill="#fce7f3"/>
+  <text x="1055" y="42" font-family="Arial" font-size="12" font-weight="700" fill="#be185d">Reports</text>
+  <!-- sidebar -->
+  <rect x="0" y="72" width="220" height="688" fill="#fce7f3"/>
+  <rect x="20" y="92" width="180" height="14" rx="7" fill="#ec4899"/>
+  <rect x="20" y="122" width="140" height="10" rx="5" fill="#fbcfe8"/>
+  <rect x="20" y="152" width="180" height="14" rx="7" fill="#f9a8d4"/>
+  <rect x="20" y="182" width="120" height="10" rx="5" fill="#fbcfe8"/>
+  <rect x="20" y="212" width="180" height="14" rx="7" fill="#f9a8d4"/>
+  <rect x="20" y="242" width="100" height="10" rx="5" fill="#fbcfe8"/>
+  <!-- main -->
+  <rect x="240" y="92" width="940" height="100" rx="12" fill="#ffffff" stroke="#fbcfe8"/>
+  <text x="260" y="127" font-family="Arial" font-size="20" font-weight="700" fill="#9d174d">Today's Overview</text>
+  <text x="260" y="152" font-family="Arial" font-size="12" fill="#be185d">42 children • 8 staff • 3 rooms</text>
+  <rect x="900" y="102" width="260" height="80" rx="12" fill="#fce7f3"/>
+  <text x="920" y="132" font-family="Arial" font-size="12" fill="#9d174d">Attendance Today</text>
+  <text x="920" y="165" font-family="Arial" font-size="28" font-weight="900" fill="#be185d">38/42</text>
+  <!-- KPIs -->
+  <rect x="240" y="212" width="220" height="110" rx="12" fill="#ffffff" stroke="#fbcfe8"/>
+  <text x="260" y="242" font-family="Arial" font-size="12" fill="#9d174d">Enrolled Children</text>
+  <text x="260" y="282" font-family="Arial" font-size="26" font-weight="900" fill="#ec4899">42</text>
+  <rect x="480" y="212" width="220" height="110" rx="12" fill="#ffffff" stroke="#fbcfe8"/>
+  <text x="500" y="242" font-family="Arial" font-size="12" fill="#9d174d">Staff on Duty</text>
+  <text x="500" y="282" font-family="Arial" font-size="26" font-weight="900" fill="#f472b6">8</text>
+  <rect x="720" y="212" width="220" height="110" rx="12" fill="#ffffff" stroke="#fbcfe8"/>
+  <text x="740" y="242" font-family="Arial" font-size="12" fill="#9d174d">Rooms Active</text>
+  <text x="740" y="282" font-family="Arial" font-size="26" font-weight="900" fill="#fb7185">3</text>
+  <rect x="960" y="212" width="220" height="110" rx="12" fill="#ffffff" stroke="#fbcfe8"/>
+  <text x="980" y="242" font-family="Arial" font-size="12" fill="#9d174d">Pending Invoices</text>
+  <text x="980" y="282" font-family="Arial" font-size="26" font-weight="900" fill="#fbbf24">5</text>
+  <!-- attendance table -->
+  <rect x="240" y="342" width="620" height="398" rx="12" fill="#ffffff" stroke="#fbcfe8"/>
+  <text x="260" y="372" font-family="Arial" font-size="14" font-weight="700" fill="#9d174d">Attendance</text>
+  <rect x="260" y="392" width="580" height="14" rx="7" fill="#fce7f3"/>
+  <rect x="260" y="422" width="580" height="14" rx="7" fill="#fce7f3"/>
+  <rect x="260" y="452" width="580" height="14" rx="7" fill="#fce7f3"/>
+  <rect x="260" y="482" width="580" height="14" rx="7" fill="#fce7f3"/>
+  <rect x="260" y="512" width="580" height="14" rx="7" fill="#fce7f3"/>
+  <rect x="260" y="542" width="580" height="14" rx="7" fill="#fce7f3"/>
+  <rect x="260" y="572" width="580" height="14" rx="7" fill="#fce7f3"/>
+  <rect x="260" y="602" width="580" height="14" rx="7" fill="#fce7f3"/>
+  <rect x="260" y="632" width="580" height="14" rx="7" fill="#fce7f3"/>
+  <rect x="260" y="662" width="580" height="14" rx="7" fill="#fce7f3"/>
+  <rect x="260" y="692" width="580" height="14" rx="7" fill="#fce7f3"/>
+  <!-- billing panel -->
+  <rect x="880" y="342" width="300" height="398" rx="12" fill="#ffffff" stroke="#fbcfe8"/>
+  <text x="900" y="372" font-family="Arial" font-size="14" font-weight="700" fill="#9d174d">Billing Summary</text>
+  <rect x="900" y="392" width="260" height="14" rx="7" fill="#fce7f3"/>
+  <rect x="900" y="422" width="200" height="10" rx="5" fill="#fbcfe8"/>
+  <rect x="900" y="462" width="260" height="14" rx="7" fill="#fce7f3"/>
+  <rect x="900" y="492" width="180" height="10" rx="5" fill="#fbcfe8"/>
+  <rect x="900" y="532" width="260" height="14" rx="7" fill="#fce7f3"/>
+  <rect x="900" y="562" width="220" height="10" rx="5" fill="#fbcfe8"/>
+  <rect x="900" y="602" width="260" height="14" rx="7" fill="#fce7f3"/>
+  <rect x="900" y="632" width="160" height="10" rx="5" fill="#fbcfe8"/>
+  <rect x="900" y="672" width="260" height="36" rx="8" fill="#ec4899"/>
+  <text x="940" y="696" font-family="Arial" font-size="12" font-weight="700" fill="#ffffff">Generate Invoice</text>
+</svg>

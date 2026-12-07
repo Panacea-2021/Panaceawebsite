@@ -1,0 +1,134 @@
+.resourcesDetailPage {
+  position: relative;
+  isolation: isolate;
+  --subpage-heading-gradient: linear-gradient(100deg, #285b9b 0%, #438bcb 44%, #68acd0 52%, #438bcb 60%, #285b9b 100%);
+}
+
+.resourcesDetailPage > section {
+  position: relative;
+  z-index: 10;
+  background: transparent !important;
+}
+
+.resourcesDetailPage > section:not(:first-child):not(:last-child) {
+  padding-block: 3rem;
+}
+
+.resourcesDetailPage > section:first-of-type > div > div > div :global(h1) {
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.resourcesDetailPage > section:first-of-type > div > div > div :global(p) {
+  max-width: 38rem;
+  color: #475569;
+  font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: 0.005em;
+  text-wrap: pretty;
+}
+
+.resourcesDetailPage :global(h1) {
+  color: #3366ad;
+}
+
+.resourcesDetailPage > section:not(:last-child) :global(h2) {
+  color: #3366ad;
+}
+
+.resourcesDetailPage > section:not(:last-child) :global(h2 span) {
+  background-image: linear-gradient(
+    120deg,
+    #437ec0 0%,
+    #5ea1d7 55%,
+    #3366ad 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.mobileHeroGrid {
+  gap: 2rem;
+}
+
+.mobileHeroCopy {
+  width: 100%;
+  min-width: 0;
+  max-width: 38rem;
+  text-align: left;
+}
+
+.mobileHeroImageFrame {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 37rem;
+  margin-inline: auto;
+}
+
+.mobileHeroImage {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .resourcesDetailPage > section:not(:first-child):not(:last-child) {
+    padding-block: 4rem;
+  }
+
+  .mobileHeroGrid {
+    gap: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mobileHeroGrid {
+    gap: 2.75rem;
+  }
+}
+
+.resourcesDetailPage > section.mobileHeroSection:not(:first-child):not(:last-child) {
+  padding-top: 5rem;
+}
+
+@media (min-width: 768px) {
+  .resourcesDetailPage > section.mobileHeroSection:not(:first-child):not(:last-child) {
+    padding-top: 8rem;
+  }
+}
+
+.resourcesDetailPage :global(h1),
+.resourcesDetailPage :global(h2),
+.resourcesDetailPage :global(h3),
+.resourcesDetailPage :global(h4),
+.resourcesDetailPage :global(h5),
+.resourcesDetailPage :global(h6) {
+  background-color: transparent !important;
+  background-image: var(--subpage-heading-gradient) !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.resourcesDetailPage :global(h1 span),
+.resourcesDetailPage :global(h2 span),
+.resourcesDetailPage :global(h3 span),
+.resourcesDetailPage :global(h4 span),
+.resourcesDetailPage :global(h5 span),
+.resourcesDetailPage :global(h6 span) {
+  background-color: transparent !important;
+  background-image: var(--subpage-heading-gradient) !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}

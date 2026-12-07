@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+  <rect width="1200" height="760" fill="#0f172a"/>
+  <rect x="0" y="0" width="1200" height="60" fill="#1e293b"/>
+  <text x="30" y="38" font-family="Arial" font-size="18" font-weight="700" fill="#ffffff">BOV Enterprise Console</text>
+  <rect x="1000" y="16" width="170" height="28" rx="6" fill="#334155"/>
+  <!-- sidebar -->
+  <rect x="0" y="60" width="200" height="700" fill="#111827"/>
+  <rect x="20" y="80" width="160" height="12" rx="6" fill="#3b82f6"/>
+  <rect x="20" y="110" width="120" height="10" rx="5" fill="#1f2937"/>
+  <rect x="20" y="140" width="160" height="12" rx="6" fill="#334155"/>
+  <rect x="20" y="170" width="140" height="10" rx="5" fill="#1f2937"/>
+  <rect x="20" y="200" width="160" height="12" rx="6" fill="#334155"/>
+  <rect x="20" y="230" width="100" height="10" rx="5" fill="#1f2937"/>
+  <!-- KPI row -->
+  <rect x="220" y="80" width="230" height="100" rx="12" fill="#1e293b"/>
+  <text x="240" y="110" font-family="Arial" font-size="12" fill="#94a3b8">Revenue</text>
+  <text x="240" y="150" font-family="Arial" font-size="24" font-weight="900" fill="#22d3ee">$1.2M</text>
+  <rect x="470" y="80" width="230" height="100" rx="12" fill="#1e293b"/>
+  <text x="490" y="110" font-family="Arial" font-size="12" fill="#94a3b8">Orders</text>
+  <text x="490" y="150" font-family="Arial" font-size="24" font-weight="900" fill="#34d399">8,420</text>
+  <rect x="720" y="80" width="230" height="100" rx="12" fill="#1e293b"/>
+  <text x="740" y="110" font-family="Arial" font-size="12" fill="#94a3b8">Customers</text>
+  <text x="740" y="150" font-family="Arial" font-size="24" font-weight="900" fill="#fbbf24">3,180</text>
+  <rect x="970" y="80" width="210" height="100" rx="12" fill="#1e293b"/>
+  <text x="990" y="110" font-family="Arial" font-size="12" fill="#94a3b8">Uptime</text>
+  <text x="990" y="150" font-family="Arial" font-size="24" font-weight="900" fill="#f472b6">99.9%</text>
+  <!-- chart -->
+  <rect x="220" y="200" width="620" height="260" rx="12" fill="#1e293b"/>
+  <text x="240" y="230" font-family="Arial" font-size="14" font-weight="700" fill="#ffffff">Revenue Trend</text>
+  <polyline points="240,420 300,390 360,400 420,360 480,375 540,330 600,350 660,310 720,330 780,290 820,310" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- table -->
+  <rect x="860" y="200" width="320" height="260" rx="12" fill="#1e293b"/>
+  <text x="880" y="230" font-family="Arial" font-size="14" font-weight="700" fill="#ffffff">Recent Orders</text>
+  <rect x="880" y="250" width="280" height="12" rx="6" fill="#334155"/>
+  <rect x="880" y="280" width="280" height="12" rx="6" fill="#334155"/>
+  <rect x="880" y="310" width="280" height="12" rx="6" fill="#334155"/>
+  <rect x="880" y="340" width="280" height="12" rx="6" fill="#334155"/>
+  <rect x="880" y="370" width="280" height="12" rx="6" fill="#334155"/>
+  <rect x="880" y="400" width="280" height="12" rx="6" fill="#334155"/>
+  <!-- modules -->
+  <rect x="220" y="480" width="300" height="260" rx="12" fill="#1e293b"/>
+  <text x="240" y="510" font-family="Arial" font-size="14" font-weight="700" fill="#ffffff">Modules</text>
+  <rect x="240" y="530" width="260" height="30" rx="6" fill="#3b82f6" opacity="0.4"/>
+  <rect x="240" y="570" width="260" height="30" rx="6" fill="#334155"/>
+  <rect x="240" y="610" width="260" height="30" rx="6" fill="#334155"/>
+  <rect x="240" y="650" width="260" height="30" rx="6" fill="#334155"/>
+  <rect x="240" y="690" width="260" height="30" rx="6" fill="#334155"/>
+  <rect x="540" y="480" width="300" height="260" rx="12" fill="#1e293b"/>
+  <text x="560" y="510" font-family="Arial" font-size="14" font-weight="700" fill="#ffffff">Users</text>
+  <circle cx="690" cy="610" r="70" fill="none" stroke="#3b82f6" stroke-width="20" stroke-dasharray="220 220"/>
+  <circle cx="690" cy="610" r="70" fill="none" stroke="#22d3ee" stroke-width="20" stroke-dasharray="100 340" stroke-dashoffset="-220"/>
+  <rect x="860" y="480" width="320" height="260" rx="12" fill="#1e293b"/>
+  <text x="880" y="510" font-family="Arial" font-size="14" font-weight="700" fill="#ffffff">Activity Log</text>
+  <rect x="880" y="530" width="280" height="10" rx="5" fill="#334155"/>
+  <rect x="880" y="555" width="240" height="10" rx="5" fill="#1f2937"/>
+  <rect x="880" y="580" width="280" height="10" rx="5" fill="#334155"/>
+  <rect x="880" y="605" width="200" height="10" rx="5" fill="#1f2937"/>
+  <rect x="880" y="630" width="280" height="10" rx="5" fill="#334155"/>
+  <rect x="880" y="655" width="260" height="10" rx="5" fill="#1f2937"/>
+</svg>

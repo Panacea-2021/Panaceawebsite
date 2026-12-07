@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#0F2A56" flood-opacity="0.13"/>
+    </filter>
+  </defs>
+
+  <!-- App shell -->
+  <rect width="1200" height="750" fill="#F4F8FE"/>
+
+  <!-- Top bar -->
+  <rect width="1200" height="56" fill="#FFFFFF"/>
+  <line x1="0" y1="56" x2="1200" y2="56" stroke="#E6EFF9" stroke-width="1"/>
+  <rect x="24" y="14" width="28" height="28" rx="8" fill="url(#logoGrad)"/>
+  <path d="M32 34 L39 24 L43 30 L48 26" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="62" y="32" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="900" fill="#102A56">DeliverOS</text>
+  <text x="62" y="44" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#8194AA">On-Demand Delivery Platform</text>
+
+  <rect x="300" y="14" width="380" height="28" rx="14" fill="#F5F9FF" stroke="#E6EFF9"/>
+  <circle cx="318" cy="28" r="5" stroke="#94A3B8" stroke-width="1.6" fill="none"/>
+  <line x1="322" y1="32" x2="326" y2="36" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="334" y="32" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#94A3B8">Search orders, riders, customers...</text>
+
+  <rect x="900" y="14" width="32" height="28" rx="14" fill="#F5F9FF" stroke="#E6EFF9"/>
+  <path d="M912 23 a4 4 0 0 1 8 0 c0 4 2 5 2 6 h-12 c0 -1 2 -2 2 -6" stroke="#64748B" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+  <circle cx="916" cy="34" r="1.5" fill="#64748B"/>
+  <circle cx="952" cy="28" r="14" fill="#F5F9FF" stroke="#E6EFF9"/>
+  <text x="952" y="32.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#64748B">?</text>
+  <circle cx="1004" cy="28" r="15" fill="#DCEBFF"/>
+  <text x="1004" y="32" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="700" fill="#2563EB">AM</text>
+  <text x="1028" y="25" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#102A56">Aarav Mehta</text>
+  <text x="1028" y="37" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#8194AA">Operations Lead</text>
+
+  <!-- Sidebar -->
+  <rect x="0" y="56" width="210" height="694" fill="#FFFFFF"/>
+  <line x1="210" y1="56" x2="210" y2="750" stroke="#E6EFF9" stroke-width="1"/>
+  <text x="24" y="88" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="700" fill="#9AA9BC" letter-spacing="1.2">MAIN MENU</text>
+
+  <rect x="16" y="102" width="178" height="34" rx="10" fill="#EAF2FF"/>
+  <rect x="28" y="113" width="12" height="12" rx="3" fill="#2563EB"/>
+  <text x="50" y="124" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#2563EB">Overview</text>
+
+  <rect x="28" y="152" width="12" height="12" rx="3" fill="#CBD5E1"/>
+  <text x="50" y="163" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748B">Orders</text>
+  <rect x="168" y="151" width="26" height="14" rx="7" fill="#EAF2FF"/>
+  <text x="181" y="161" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="7" font-weight="700" fill="#2563EB">24</text>
+
+  <rect x="28" y="188" width="12" height="12" rx="3" fill="#CBD5E1"/>
+  <text x="50" y="199" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748B">Live Tracking</text>
+
+  <rect x="28" y="224" width="12" height="12" rx="3" fill="#CBD5E1"/>
+  <text x="50" y="235" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748B">Analytics</text>
+
+  <rect x="28" y="260" width="12" height="12" rx="3" fill="#CBD5E1"/>
+  <text x="50" y="271" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748B">Fleet</text>
+
+  <rect x="28" y="296" width="12" height="12" rx="3" fill="#CBD5E1"/>
+  <text x="50" y="307" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748B">Customers</text>
+
+  <text x="24" y="350" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="700" fill="#9AA9BC" letter-spacing="1.2">MANAGEMENT</text>
+  <rect x="28" y="368" width="12" height="12" rx="3" fill="#CBD5E1"/>
+  <text x="50" y="379" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748B">Settings</text>
+  <rect x="28" y="404" width="12" height="12" rx="3" fill="#CBD5E1"/>
+  <text x="50" y="415" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748B">Help Center</text>
+
+  <rect x="16" y="592" width="178" height="118" rx="14" fill="#102A56"/>
+  <text x="32" y="620" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Need help?</text>
+  <text x="32" y="637" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#B9CCE8">24/7 support for your</text>
+  <text x="32" y="650" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#B9CCE8">delivery operations.</text>
+  <rect x="32" y="664" width="146" height="28" rx="8" fill="#2563EB"/>
+  <text x="105" y="682" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">Contact Support</text>
+
+  <!-- Page heading -->
+  <text x="238" y="96" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="900" fill="#102A56">Delivery Operations</text>
+  <text x="238" y="114" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748B">Real-time overview of orders, riders and deliveries</text>
+  <rect x="878" y="78" width="122" height="30" rx="9" fill="#FFFFFF" stroke="#E6EFF9"/>
+  <text x="892" y="97" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#64748B">Today, 12 Oct</text>
+  <path d="M978 89 l4 4 l4 -4" stroke="#94A3B8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1012" y="78" width="164" height="30" rx="9" fill="#2563EB"/>
+  <text x="1094" y="97" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">+ New Order</text>
+
+  <!-- KPI cards -->
+  <rect x="238" y="128" width="224" height="92" rx="12" fill="#FFFFFF" stroke="#E6EFF9"/>
+  <rect x="252" y="142" width="30" height="30" rx="9" fill="#E8F1FF"/>
+  <rect x="261" y="151" width="12" height="12" rx="2" stroke="#2563EB" stroke-width="1.5" fill="none"/>
+  <line x1="261" y1="155" x2="273" y2="155" stroke="#2563EB" stroke-width="1.5"/>
+  <line x1="265" y1="147" x2="265" y2="151" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="269" y1="147" x2="269" y2="151" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="448" y="156" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#10B981">+12.6%</text>
+  <text x="252" y="192" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#64748B">Orders Today</text>
+  <text x="252" y="214" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="900" fill="#102A56">1,284</text>
+
+  <rect x="476" y="128" width="224" height="92" rx="12" fill="#FFFFFF" stroke="#E6EFF9"/>
+  <rect x="490" y="142" width="30" height="30" rx="9" fill="#E0F7FA"/>
+  <path d="M497 159 h16 v6 h-16 z" stroke="#06B6D4" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+  <path d="M497 159 l5 -5 h6 l5 5" stroke="#06B6D4" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+  <circle cx="501" cy="166" r="2" fill="#06B6D4"/>
+  <circle cx="509" cy="166" r="2" fill="#06B6D4"/>
+  <text x="686" y="156" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#10B981">+8.2%</text>
+  <text x="490" y="192" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#64748B">Active Deliveries</text>
+  <text x="490" y="214" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="900" fill="#102A56">126</text>
+
+  <rect x="714" y="128" width="224" height="92" rx="12" fill="#FFFFFF" stroke="#E6EFF9"/>
+  <rect x="728" y="142" width="30" height="30" rx="9" fill="#E7F8F0"/>
+  <circle cx="743" cy="157" r="8" stroke="#10B981" stroke-width="1.5" fill="none"/>
+  <path d="M739 157 l3 3 l6 -6" stroke="#10B981" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="924" y="156" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#10B981">+1.3%</text>
+  <text x="728" y="192" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#64748B">On-Time Rate</text>
+  <text x="728" y="214" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="900" fill="#102A56">98.4%</text>
+
+  <rect x="952" y="128" width="224" height="92" rx="12" fill="#FFFFFF" stroke="#E6EFF9"/>
+  <rect x="966" y="142" width="30" height="30" rx="9" fill="#EEF0FF"/>
+  <rect x="975" y="152" width="4" height="9" rx="1" fill="#6366F1"/>
+  <rect x="981" y="149" width="4" height="12" rx="1" fill="#6366F1"/>
+  <rect x="987" y="154" width="4" height="7" rx="1" fill="#6366F1"/>
+  <text x="1162" y="156" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#10B981">+15.4%</text>
+  <text x="966" y="192" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#64748B">Revenue Today</text>
+  <text x="966" y="214" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="900" fill="#102A56">$48.2K</text>
+
+  <!-- Live tracking card -->
+  <rect x="238" y="236" width="578" height="264" rx="14" fill="#FFFFFF" stroke="#E6EFF9"/>
+  <text x="256" y="262" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#102A56">Live Delivery Tracking</text>
+  <text x="256" y="278" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#8194AA">126 active riders across Hyderabad</text>
+  <text x="798" y="262" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#2563EB">View map</text>
+
+  <rect x="256" y="290" width="542" height="194" rx="10" fill="#EAF4FF"/>
+  <rect x="268" y="302" width="110" height="64" rx="6" fill="#E2F5EA"/>
+  <rect x="392" y="302" width="140" height="50" rx="6" fill="#DCEBFF"/>
+  <rect x="546" y="302" width="100" height="78" rx="6" fill="#FFFFFF" stroke="#D7E6F6"/>
+  <rect x="660" y="302" width="124" height="64" rx="6" fill="#E2F5EA"/>
+  <rect x="268" y="382" width="88" height="84" rx="6" fill="#FFFFFF" stroke="#D7E6F6"/>
+  <rect x="370" y="366" width="120" height="100" rx="6" fill="#DCEBFF"/>
+  <rect x="504" y="366" width="130" height="100" rx="6" fill="#E2F5EA"/>
+  <rect x="648" y="382" width="136" height="84" rx="6" fill="#FFFFFF" stroke="#D7E6F6"/>
+
+  <line x1="256" y1="368" x2="798" y2="368" stroke="#FFFFFF" stroke-width="9"/>
+  <line x1="386" y1="290" x2="386" y2="484" stroke="#FFFFFF" stroke-width="7"/>
+  <line x1="520" y1="290" x2="520" y2="484" stroke="#FFFFFF" stroke-width="7"/>
+  <line x1="640" y1="290" x2="640" y2="484" stroke="#FFFFFF" stroke-width="7"/>
+  <line x1="256" y1="454" x2="798" y2="454" stroke="#FFFFFF" stroke-width="6"/>
+
+  <path d="M286 462 C330 430 348 402 404 392 C460 382 478 340 532 332 C586 324 610 360 664 344 C700 333 724 310 760 316" stroke="#DCEBFF" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M286 462 C330 430 348 402 404 392 C460 382 478 340 532 332 C586 324 610 360 664 344 C700 333 724 310 760 316" stroke="#2563EB" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <circle cx="286" cy="462" r="7" fill="#2563EB" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="532" cy="332" r="7" fill="#06B6D4" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="760" cy="316" r="7" fill="#10B981" stroke="#FFFFFF" stroke-width="3"/>
+
+  <rect x="272" y="386" width="200" height="84" rx="10" fill="#FFFFFF" filter="url(#cardShadow)"/>
+  <text x="286" y="405" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#8194AA">ORDER #DR-4821</text>
+  <text x="286" y="421" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#102A56">Out for delivery</text>
+  <text x="286" y="436" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#64748B">Rider: Imran K.  •  ETA 12 min</text>
+  <rect x="286" y="445" width="58" height="14" rx="7" fill="#EAF2FF"/>
+  <text x="315" y="455" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="7" font-weight="700" fill="#2563EB">On the way</text>
+  <circle cx="450" cy="420" r="14" fill="#DCEBFF"/>
+  <text x="450" y="424" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="700" fill="#2563EB">IK</text>
+
+  <!-- Weekly deliveries -->
+  <rect x="830" y="236" width="346" height="134" rx="14" fill="#FFFFFF" stroke="#E6EFF9"/>
+  <text x="848" y="262" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#102A56">Weekly Deliveries</text>
+  <text x="1158" y="262" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#10B981">+18.4%</text>
+  <line x1="848" y1="348" x2="1158" y2="348" stroke="#EEF4FB" stroke-width="1"/>
+  <rect x="852" y="310" width="20" height="38" rx="4" fill="#DCEBFF"/>
+  <rect x="888" y="294" width="20" height="54" rx="4" fill="#DCEBFF"/>
+  <rect x="924" y="304" width="20" height="44" rx="4" fill="#DCEBFF"/>
+  <rect x="960" y="280" width="20" height="68" rx="4" fill="#DCEBFF"/>
+  <rect x="996" y="288" width="20" height="60" rx="4" fill="#DCEBFF"/>
+  <rect x="1032" y="264" width="20" height="84" rx="4" fill="#2563EB"/>
+  <rect x="1068" y="276" width="20" height="72" rx="4" fill="#DCEBFF"/>
+  <text x="862" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="7" fill="#94A3B8">M</text>
+  <text x="898" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="7" fill="#94A3B8">T</text>
+  <text x="934" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="7" fill="#94A3B8">W</text>
+  <text x="970" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="7" fill="#94A3B8">T</text>
+  <text x="1006" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="7" fill="#94A3B8">F</text>
+  <text x="1042" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="7" fill="#94A3B8">S</text>
+  <text x="1078" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="7" fill="#94A3B8">S</text>
+
+  <!-- Fleet status -->
+  <rect x="830" y="382" width="346" height="118" rx="14" fill="#FFFFFF" stroke="#E6EFF9"/>
+  <text x="848" y="408" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#102A56">Fleet Status</text>
+  <text x="1158" y="408" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#8194AA">126 riders</text>
+  <circle cx="854" cy="428" r="4" fill="#2563EB"/>
+  <text x="868" y="432" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#64748B">Available</text>
+  <text x="1158" y="432" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#102A56">42</text>
+  <circle cx="854" cy="452" r="4" fill="#06B6D4"/>
+  <text x="868" y="456" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#64748B">On route</text>
+  <text x="1158" y="456" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#102A56">68</text>
+  <circle cx="854" cy="476" r="4" fill="#94A3B8"/>
+  <text x="868" y="480" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#64748B">Offline</text>
+  <text x="1158" y="480" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#102A56">16</text>
+
+  <!-- Recent orders -->
+  <rect x="238" y="516" width="938" height="184" rx="14" fill="#FFFFFF" stroke="#E6EFF9"/>
+  <text x="256" y="542" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#102A56">Recent Orders</text>
+  <text x="1158" y="542" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#2563EB">View all orders</text>
+  <rect x="256" y="554" width="902" height="24" rx="6" fill="#F5F9FF"/>
+  <text x="270" y="570" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="700" fill="#8194AA" letter-spacing="0.4">ORDER ID</text>
+  <text x="422" y="570" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="700" fill="#8194AA" letter-spacing="0.4">CUSTOMER</text>
+  <text x="580" y="570" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="700" fill="#8194AA" letter-spacing="0.4">DESTINATION</text>
+  <text x="780" y="570" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="700" fill="#8194AA" letter-spacing="0.4">AMOUNT</text>
+  <text x="860" y="570" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="700" fill="#8194AA" letter-spacing="0.4">STATUS</text>
+  <text x="990" y="570" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="700" fill="#8194AA" letter-spacing="0.4">AGENT</text>
+
+  <line x1="256" y1="610" x2="1158" y2="610" stroke="#F1F6FC" stroke-width="1"/>
+  <line x1="256" y1="638" x2="1158" y2="638" stroke="#F1F6FC" stroke-width="1"/>
+  <line x1="256" y1="666" x2="1158" y2="666" stroke="#F1F6FC" stroke-width="1"/>
+
+  <text x="270" y="599" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#102A56">#DR-4821</text>
+  <circle cx="406" cy="596" r="8" fill="#DCEBFF"/>
+  <text x="406" y="599" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="6" font-weight="700" fill="#2563EB">AM</text>
+  <text x="422" y="599" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#334155">Aarav Mehta</text>
+  <text x="580" y="599" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#64748B">Kukatpally</text>
+  <text x="780" y="599" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#102A56">$42.00</text>
+  <rect x="860" y="588" width="64" height="16" rx="8" fill="#EAF2FF"/>
+  <text x="892" y="599" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="700" fill="#2563EB">In Transit</text>
+  <text x="990" y="599" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#64748B">Imran K.</text>
+
+  <text x="270" y="627" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#102A56">#DR-4820</text>
+  <circle cx="406" cy="624" r="8" fill="#E2F5EA"/>
+  <text x="406" y="627" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="6" font-weight="700" fill="#10B981">PS</text>
+  <text x="422" y="627" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#334155">Priya Sharma</text>
+  <text x="580" y="627" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#64748B">Gachibowli</text>
+  <text x="780" y="627" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#102A56">$28.50</text>
+  <rect x="860" y="616" width="64" height="16" rx="8" fill="#EEF0FF"/>
+  <text x="892" y="627" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="700" fill="#6366F1">Preparing</text>
+  <text x="990" y="627" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#94A3B8">Unassigned</text>
+
+  <text x="270" y="655" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#102A56">#DR-4819</text>
+  <circle cx="406" cy="652" r="8" fill="#EEF0FF"/>
+  <text x="406" y="655" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="6" font-weight="700" fill="#6366F1">RD</text>
+  <text x="422" y="655" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#334155">Rohan Das</text>
+  <text x="580" y="655" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#64748B">Banjara Hills</text>
+  <text x="780" y="655" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#102A56">$65.20</text>
+  <rect x="860" y="644" width="64" height="16" rx="8" fill="#E7F8F0"/>
+  <text x="892" y="655" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="700" fill="#10B981">Delivered</text>
+  <text x="990" y="655" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#64748B">Suresh B.</text>
+
+  <text x="270" y="683" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#102A56">#DR-4818</text>
+  <circle cx="406" cy="680" r="8" fill="#DCEBFF"/>
+  <text x="406" y="683" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="6" font-weight="700" fill="#2563EB">MI</text>
+  <text x="422" y="683" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#334155">Meera Iyer</text>
+  <text x="580" y="683" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#64748B">Madhapur</text>
+  <text x="780" y="683" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#102A56">$31.80</text>
+  <rect x="860" y="672" width="64" height="16" rx="8" fill="#EAF2FF"/>
+  <text x="892" y="683" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="700" fill="#2563EB">In Transit</text>
+  <text x="990" y="683" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#64748B">Arjun R.</text>
+</svg>

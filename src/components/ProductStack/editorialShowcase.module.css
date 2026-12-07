@@ -1,0 +1,425 @@
+/* Editorial 2-Column Split Product Showcase (inspired by reference dark wireframe wave + 3-photo collage) */
+
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  background: linear-gradient(155deg, #ffffff 0%, #f4f8ff 52%, #edf4ff 100%);
+  border-top: 1px solid rgba(148, 197, 255, 0.25);
+  border-bottom: 1px solid rgba(148, 197, 255, 0.25);
+  color: #0b1536;
+  padding: clamp(1.25rem, 2.2vw, 1.65rem) 0 clamp(1.25rem, 2.2vw, 1.65rem);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Sweeping wireframe wave SVG background */
+.bgCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bgSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wireGroup {
+  transform-box: view-box;
+  transform-origin: 720px 310px;
+  will-change: transform;
+  animation: wireGentleRoll 14s linear infinite;
+}
+
+.wirePulse {
+  stroke-dasharray: 120 1620;
+  will-change: stroke-dashoffset;
+  animation: wirePulseFlow 10s linear infinite;
+}
+
+@keyframes wireGentleRoll {
+  from {
+    transform: perspective(1000px) rotateX(0deg);
+  }
+  to {
+    transform: perspective(1000px) rotateX(360deg);
+  }
+}
+
+@keyframes wirePulseFlow {
+  from {
+    stroke-dashoffset: 1740;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wireGroup,
+  .wirePulse {
+    animation: none;
+  }
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Compact Section Header Bar */
+.topRow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.65rem;
+  margin-bottom: clamp(0.75rem, 1.4vw, 1rem);
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.topHeadingGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.2rem;
+}
+
+.eyebrowHeading {
+  margin: 0;
+  font-size: clamp(1.75rem, 4.2vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: #3366ad;
+}
+
+.eyebrowHeadingVisible {
+  animation: offeringsTrackSettle 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+@keyframes offeringsTrackSettle {
+  from { letter-spacing: 0.14em; }
+  to { letter-spacing: -0.035em; }
+}
+
+.eyebrowAccent {
+  background: linear-gradient(120deg, #437ec0 0%, #5ea1d7 55%, #3366ad 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: clamp(0.92rem, 1.35vw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #0284c7;
+}
+
+.sectionTitleVisible {
+  animation: subtitleTrackSettle 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+@keyframes subtitleTrackSettle {
+  from { letter-spacing: 0.14em; }
+  to { letter-spacing: 0.01em; }
+}
+
+.tabsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.tabPill {
+  appearance: none;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid #d5e4f7;
+  background: rgba(255, 255, 255, 0.85);
+  color: #334155;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.15s ease, box-shadow 0.2s ease;
+}
+
+.tabPill:hover {
+  border-color: #93c5fd;
+  background: #eff6ff;
+  color: #0b1536;
+}
+
+.tabPillActive {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 6px 18px -6px rgba(29, 78, 216, 0.55);
+}
+
+.tabPillActive:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+/* Main 2-Column Editorial Stage */
+.stage {
+  position: relative;
+  min-height: 340px;
+  outline: none;
+}
+
+.splitGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+/* Left Column: Clean Editorial Copy + White Explore Pill */
+.copyCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+.category {
+  margin: 0 0 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #0284c7;
+}
+
+.productTitle {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.65rem, 3.2vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  background: linear-gradient(120deg, #437ec0 0%, #5ea1d7 55%, #72b2e3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.description {
+  margin: 0 0 1.2rem;
+  font-size: clamp(0.95rem, 1.35vw, 1.06rem);
+  line-height: 1.72;
+  color: #475569;
+}
+
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-bottom: 1.4rem;
+}
+
+.featureChip {
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #1d4ed8;
+  background: rgba(219, 234, 254, 0.72);
+  border: 1px solid rgba(59, 130, 246, 0.24);
+}
+
+.exploreBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 156px;
+  padding: 0.85rem 2.1rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0b1942 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 14px 28px -10px rgba(29, 78, 216, 0.45);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.exploreBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px -10px rgba(29, 78, 216, 0.58);
+}
+
+/* Right Column: 3-Frame Overlapping Editorial Collage */
+.collageCol {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  height: 335px;
+  margin: 0 auto;
+}
+
+.mainPhotoFrame {
+  position: absolute;
+  top: 0;
+  left: 16%;
+  width: 62%;
+  height: 76%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e2e8f0;
+  border: 3px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 22px 48px -18px rgba(15, 23, 42, 0.22);
+  z-index: 1;
+}
+
+.subPhotoLeft {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  height: 46%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 3px solid #ffffff;
+  box-shadow: 0 18px 38px -14px rgba(15, 23, 42, 0.22);
+  z-index: 3;
+}
+
+.subPhotoRight {
+  position: absolute;
+  top: 18%;
+  right: 0;
+  width: 36%;
+  height: 44%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 3px solid #ffffff;
+  box-shadow: 0 18px 38px -14px rgba(15, 23, 42, 0.22);
+  z-index: 2;
+}
+
+.photoImg {
+  object-fit: cover;
+}
+
+/* Bottom Navigation Bar */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.85rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.navMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex: 1;
+  max-width: 320px;
+}
+
+.counter {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #0b1536;
+  white-space: nowrap;
+}
+
+.progressTrack {
+  flex: 1;
+  height: 3.5px;
+  border-radius: 999px;
+  background: #dbe8f8;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #1d4ed8 0%, #06b6d4 100%);
+  transform-origin: left center;
+}
+
+.arrows {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.arrowBtn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0b1536;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.arrowBtn:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+@media (min-width: 960px) {
+  .inner {
+    padding: 0 2rem;
+  }
+
+  .splitGrid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 3rem;
+  }
+
+  .copyCol {
+    align-items: center;
+    text-align: center;
+  }
+
+  .collageCol {
+    height: 340px;
+    max-width: 580px;
+  }
+}
+
+@media (max-width: 639px) {
+  .collageCol {
+    height: 290px;
+  }
+}

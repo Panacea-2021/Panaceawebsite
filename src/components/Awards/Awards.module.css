@@ -1,0 +1,705 @@
+/* ===== Awards — Silver + Deep Blue + Sky Blue Minimal Prestige Carousel ===== */
+
+.section {
+  --surface-silver: #cbd7e6;
+  --card-top: rgba(246, 249, 253, 0.94);
+  --card-bottom: rgba(226, 235, 246, 0.9);
+  --deep-blue: #0b1d3a;
+  --sky-blue: #0284c7;
+  --sky-bright: #38bdf8;
+  --silver-border: rgba(100, 116, 139, 0.32);
+  --text: #0b1d3a;
+  --muted: #334155;
+  --radius: 1.25rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  padding: clamp(2.8rem, 5.2vw, 4.5rem) 0 clamp(2.6rem, 4.6vw, 4rem);
+  background: var(--surface-silver);
+  color: var(--text);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------- Brushed Metallic Silver & Frosted Sky-Blue Background ---------- */
+
+.bgCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bgBase {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 64% 46% at 50% 8%, rgba(255, 255, 255, 0.72) 0%, transparent 62%),
+    radial-gradient(ellipse 54% 48% at 50% 56%, rgba(56, 189, 248, 0.22) 0%, transparent 66%),
+    radial-gradient(ellipse 46% 44% at 6% 32%, rgba(15, 34, 68, 0.16) 0%, transparent 68%),
+    radial-gradient(ellipse 46% 44% at 94% 68%, rgba(15, 34, 68, 0.18) 0%, transparent 68%),
+    linear-gradient(155deg, #c2d0e2 0%, #dce6f2 46%, #bfd0e4 100%);
+}
+
+.bgStardust {
+  position: absolute;
+  inset: 0;
+  opacity: 0.38;
+  background-image:
+    radial-gradient(1.3px 1.3px at 14% 22%, #64748b, transparent),
+    radial-gradient(1.1px 1.1px at 28% 12%, #38bdf8, transparent),
+    radial-gradient(1.3px 1.3px at 42% 30%, #94a3b8, transparent),
+    radial-gradient(1.1px 1.1px at 66% 16%, #0284c7, transparent),
+    radial-gradient(1.3px 1.3px at 82% 26%, #64748b, transparent),
+    radial-gradient(1.1px 1.1px at 22% 72%, #38bdf8, transparent),
+    radial-gradient(1.3px 1.3px at 76% 78%, #94a3b8, transparent),
+    radial-gradient(1.1px 1.1px at 90% 66%, #0284c7, transparent);
+  background-size: 460px 320px;
+}
+
+.bgRibbons {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sideEmblem {
+  position: absolute;
+  top: clamp(3.6rem, 7vw, 5.2rem);
+  display: grid;
+  place-items: center;
+  width: clamp(3.8rem, 6.2vw, 5rem);
+  height: clamp(3.8rem, 6.2vw, 5rem);
+  border-radius: 50%;
+  color: #0f2244;
+  background: linear-gradient(145deg, #ffffff 0%, #dce5f0 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 12px 26px rgba(15, 31, 61, 0.12),
+    0 0 0 1px rgba(148, 163, 184, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.sideEmblem svg {
+  width: 48%;
+  height: 48%;
+}
+
+.sideEmblemLeft {
+  left: clamp(1.5rem, 6vw, 5.5rem);
+}
+
+.sideEmblemRight {
+  right: clamp(1.5rem, 6vw, 5.5rem);
+}
+
+.bgTopRule,
+.bgBottomRule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 8%, rgba(15, 31, 61, 0.16) 50%, transparent 92%);
+}
+
+.bgTopRule {
+  top: 0;
+}
+
+.bgBottomRule {
+  bottom: 0;
+}
+
+/* ---------- FX / Confetti ---------- */
+
+.toneGold { background: #38bdf8; color: #0284c7; }
+.toneSilver { background: #94a3b8; color: #0f1f3d; }
+
+.fxLayer {
+  position: absolute;
+  inset: -8% -2% 0;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.confetti {
+  position: absolute;
+  left: 50%;
+  top: 28%;
+  z-index: 9;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.confettiBit {
+  position: absolute;
+  width: 7px;
+  height: 10px;
+  border-radius: 1px;
+  opacity: 0;
+  animation: confettiBurst 0.85s ease-out forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes confettiBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), 92px) rotate(var(--rot)) scale(0.4);
+  }
+}
+
+/* ---------- Header ---------- */
+
+.inner {
+  position: relative;
+  z-index: 2;
+  margin: 0 auto;
+  max-width: 72rem;
+  padding: 0 clamp(1rem, 3.4vw, 1.8rem);
+}
+
+.header {
+  position: relative;
+  text-align: center;
+  margin-bottom: clamp(1.3rem, 2.8vw, 2rem);
+}
+
+.kicker {
+  margin: 0;
+  font-size: clamp(0.76rem, 1.4vw, 0.92rem);
+  font-weight: 800;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #0f2244;
+}
+
+.kickerDivider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 0.45rem 0 0.65rem;
+}
+
+.kickerLine {
+  width: 2.4rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(15, 34, 68, 0.35), transparent);
+}
+
+.kickerStar {
+  font-size: 0.72rem;
+  line-height: 1;
+  color: #0284c7;
+}
+
+.heading {
+  margin: 0;
+  padding: 0.04em 0 0.16em;
+  font-size: clamp(1.75rem, 4.2vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: #3366ad;
+}
+
+.headingAccent {
+  background: linear-gradient(120deg, #437ec0 0%, #5ea1d7 55%, #3366ad 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.headingVisible {
+  animation: awardsTrackSettle 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+@keyframes awardsTrackSettle {
+  from { letter-spacing: 0.14em; }
+  to { letter-spacing: -0.035em; }
+}
+
+.subheading {
+  margin: 0.55rem auto 0;
+  max-width: 38rem;
+  font-size: clamp(0.9rem, 1.5vw, 1.02rem);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ---------- Carousel Stage & Very Light Ice-Blue Cards ---------- */
+
+.carousel {
+  outline: none;
+  user-select: none;
+}
+
+.carousel:focus-visible {
+  box-shadow: 0 0 0 2px var(--surface-silver), 0 0 0 4px var(--deep-blue);
+  border-radius: 1.2rem;
+}
+
+.stage {
+  position: relative;
+  height: clamp(24.5rem, 52vw, 30rem);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(22rem, 82vw);
+}
+
+.card {
+  position: relative;
+  padding: 1.5rem 1.4rem 1.55rem;
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--card-top) 0%, var(--card-bottom) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 16px 36px rgba(15, 31, 61, 0.08),
+    0 0 0 1px rgba(148, 163, 184, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  overflow: hidden;
+  transform: translateZ(0);
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.cardFeatured {
+  background: linear-gradient(155deg, #ffffff 0%, #e7f1fb 48%, #cfe2f5 100%);
+  border: 1.5px solid rgba(15, 34, 68, 0.28);
+  box-shadow:
+    0 26px 52px rgba(11, 29, 58, 0.2),
+    0 0 32px rgba(56, 189, 248, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.cardFeatured .year {
+  color: #0b1936;
+}
+
+.cardFeatured .categoryChip {
+  color: #e0f2fe;
+  background: #0f2244;
+  border-color: #0f2244;
+}
+
+.cardFeatured .cardTitle {
+  color: #0b1936;
+}
+
+.cardFeatured .cardHighlight {
+  color: #0284c7;
+}
+
+.cardFeatured .cardDesc {
+  color: #475569;
+}
+
+.cardLit {
+  border-color: rgba(2, 132, 199, 0.65);
+  box-shadow:
+    0 0 32px rgba(56, 189, 248, 0.2),
+    0 26px 52px rgba(11, 25, 56, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.cardLit .cardShine {
+  opacity: 1;
+  animation: shine 0.8s ease;
+}
+
+.cardTopGlow {
+  position: absolute;
+  top: -1px;
+  left: 14%;
+  right: 14%;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #0f2244 26%, #38bdf8 50%, #0f2244 74%, transparent);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.cardFeatured .cardTopGlow,
+.cardLit .cardTopGlow {
+  opacity: 1;
+}
+
+.cardShine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(118deg, transparent 36%, rgba(255, 255, 255, 0.72) 50%, transparent 64%);
+  transform: translate3d(-140%, 0, 0);
+  opacity: 0;
+}
+
+.cardInner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.9rem;
+  perspective: 700px;
+}
+
+.badgeWrap {
+  position: relative;
+  width: 6.4rem;
+  height: 6.4rem;
+  animation: badgeFloat 5.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.badgeStatic {
+  animation: none;
+}
+
+@keyframes badgeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.badgeGlow {
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.28), transparent 70%);
+  filter: blur(8px);
+}
+
+.badgeFace {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.16);
+}
+
+.badgeRing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.badgeInner {
+  position: absolute;
+  inset: 15%;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badgeImage {
+  object-fit: contain;
+  padding: 4%;
+  filter: invert(1) brightness(1.18) contrast(1.08);
+  mix-blend-mode: screen;
+}
+
+.year {
+  margin: 0 0 0.4rem;
+  font-size: 1.95rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--deep-blue);
+}
+
+.categoryChip {
+  display: inline-block;
+  margin-bottom: 0.55rem;
+  padding: 0.22rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1e3a5f;
+  background: rgba(203, 218, 236, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+.cardTitle {
+  margin: 0 0 0.35rem;
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #0f1f3d;
+}
+
+.cardHighlight {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #0284c7;
+}
+
+.cardDesc {
+  margin: 0.15rem 0 0;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--muted);
+  transition: max-height 0.4s ease, opacity 0.35s ease, margin 0.35s ease;
+}
+
+.cardFeatured .cardDesc,
+.card:hover .cardDesc,
+.card:focus-within .cardDesc {
+  max-height: 7.5rem;
+  opacity: 1;
+  margin-top: 0.5rem;
+}
+
+/* ---------- Carousel Controls ---------- */
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 1.15rem;
+}
+
+.navBtn {
+  width: 2.45rem;
+  height: 2.45rem;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f2244;
+  font-size: 1.45rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(15, 31, 61, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.navBtn:hover,
+.navBtn:focus-visible {
+  transform: scale(1.06);
+  background: #0f2244;
+  color: #ffffff;
+  border-color: #0f2244;
+  box-shadow: 0 8px 20px rgba(15, 34, 68, 0.26);
+  outline: none;
+}
+
+.dots {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.dot {
+  position: relative;
+  overflow: hidden;
+  min-width: 3.7rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.42);
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dotYear {
+  position: relative;
+  z-index: 1;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.dotActive {
+  color: #0f2244;
+  border-color: rgba(15, 34, 68, 0.55);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+}
+
+.dotProgress {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: linear-gradient(90deg, rgba(186, 230, 253, 0.55), rgba(148, 178, 212, 0.48));
+  animation: fillBar 3s linear forwards;
+}
+
+@keyframes fillBar {
+  to { width: 100%; }
+}
+
+.liveCaption {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- CTA ---------- */
+
+.ctaWrap {
+  margin-top: 1.45rem;
+  text-align: center;
+}
+
+.cta {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.8rem 1.75rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(100deg, #0b1936 0%, #163160 55%, #0f244a 100%);
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  box-shadow:
+    0 14px 28px -10px rgba(11, 25, 54, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+.ctaRipple {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, transparent 70%);
+  animation: ctaRipple 0.7s ease-out forwards;
+}
+
+@keyframes ctaRipple {
+  0% { transform: scale(0.4); opacity: 0.9; }
+  100% { transform: scale(18); opacity: 0; }
+}
+
+.cta:hover,
+.cta:focus-visible {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 18px 34px -10px rgba(15, 34, 68, 0.58),
+    0 0 22px rgba(56, 189, 248, 0.25);
+  outline: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(2, 132, 199, 0.58);
+    box-shadow:
+      0 22px 44px rgba(15, 31, 61, 0.14),
+      0 0 24px rgba(56, 189, 248, 0.18);
+  }
+
+  .card:hover .cardShine {
+    opacity: 1;
+    animation: shine 0.7s ease;
+  }
+
+  .card:hover .badgeWrap {
+    animation: none;
+    transform: rotateY(14deg) rotateX(-6deg);
+  }
+}
+
+@keyframes shine {
+  to { transform: translate3d(140%, 0, 0); }
+}
+
+@media (max-width: 767px) {
+  .sideEmblem {
+    display: none;
+  }
+
+  .heading {
+    font-size: clamp(1.75rem, 9vw, 2.55rem);
+  }
+
+  .stage {
+    height: 26rem;
+  }
+
+  .slide {
+    width: min(21.5rem, 92vw);
+  }
+
+  .badgeWrap {
+    width: 5.6rem;
+    height: 5.6rem;
+  }
+
+  .dot {
+    min-width: 3.1rem;
+    padding: 0.34rem 0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badgeWrap,
+  .dotProgress,
+  .cardShine,
+  .confettiBit,
+  .ctaRipple {
+    animation: none !important;
+  }
+
+  .card,
+  .navBtn,
+  .cta {
+    transition: none !important;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}

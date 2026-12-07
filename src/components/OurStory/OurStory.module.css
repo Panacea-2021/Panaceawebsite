@@ -1,0 +1,345 @@
+/* ===== OUR STORY — clean wave card with circular brand emblem & 2x2 pastel rings ===== */
+
+.section {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding: clamp(2.4rem, 4.5vw, 3.75rem) 0 clamp(1.25rem, 2.2vw, 1.85rem);
+  background: #ffffff;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  color: #0f172a;
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: min(1220px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+/* ---------- Heading ---------- */
+
+.headingBlock {
+  text-align: center;
+  margin: 0 0 clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(1.75rem, 4.2vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: #3366ad;
+}
+
+.headingVisible {
+  animation: storyTrackSettle 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+@keyframes storyTrackSettle {
+  from {
+    letter-spacing: 0.14em;
+  }
+
+  to {
+    letter-spacing: -0.035em;
+  }
+}
+
+.headingText {
+  display: inline-block;
+  background: linear-gradient(120deg, #437ec0 0%, #5ea1d7 55%, #3366ad 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Main Card Surface ---------- */
+
+.surface {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: clamp(2.4rem, 4.5vw, 4.25rem) clamp(1.6rem, 3.8vw, 3.5rem);
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  box-shadow: 0 14px 44px -14px rgba(15, 23, 42, 0.08);
+}
+
+.waveBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.layout {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* ---------- Left Circular Visual ---------- */
+
+.identity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.orb {
+  position: relative;
+  width: min(230px, 62vw);
+  height: min(230px, 62vw);
+  border-radius: 50%;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.16);
+}
+
+/* ---------- Center Editorial Copy ---------- */
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+  max-width: 32rem;
+}
+
+.copy {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+/* ---------- Right 2x2 Pastel Circular Ring Badges ---------- */
+
+.metricsWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 128px);
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.metric {
+  --accent: #3a86c8;
+  --petal: #d3e8ff;
+  width: 128px;
+  height: 128px;
+  padding: 13px;
+  background: var(--petal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.28s var(--ease), box-shadow 0.28s ease;
+}
+
+/* Clover / petal corners pointing tightly toward the center of the 2x2 cluster */
+.metric:nth-child(1) {
+  border-radius: 50% 50% 6% 50%;
+}
+
+.metric:nth-child(2) {
+  border-radius: 50% 50% 50% 6%;
+}
+
+.metric:nth-child(3) {
+  border-radius: 50% 6% 50% 50%;
+}
+
+.metric:nth-child(4) {
+  border-radius: 6% 50% 50% 50%;
+}
+
+.metricPink {
+  --accent: #e05a74;
+  --petal: #ffd6df;
+}
+
+.metricBlue {
+  --accent: #3882c7;
+  --petal: #cfe5ff;
+}
+
+.metricTeal {
+  --accent: #1ea092;
+  --petal: #cdf7f6;
+}
+
+.metricAmber {
+  --accent: #c88437;
+  --petal: #ffebd1;
+}
+
+.metricInner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.35rem;
+  box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.12);
+}
+
+.metricIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.14rem;
+  color: var(--accent);
+}
+
+.metricValue {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+.metricLabel {
+  display: block;
+  margin-top: 0.22rem;
+  max-width: 82px;
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  color: #1e293b;
+}
+
+.metricActive,
+.metric:hover,
+.metric:focus-visible {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 22px -12px rgba(15, 23, 42, 0.22);
+}
+
+.metric:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Breakpoints ---------- */
+
+@media (min-width: 768px) {
+  .layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-areas:
+      "identity content"
+      "metrics metrics";
+    align-items: center;
+    gap: 2rem 2.25rem;
+  }
+
+  .identity {
+    grid-area: identity;
+  }
+
+  .content {
+    grid-area: content;
+    margin: 0 auto;
+  }
+
+  .metricsWrap {
+    grid-area: metrics;
+  }
+
+  .orb {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .surface {
+    min-height: 539px;
+    padding: 3.5rem 2.65rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .layout {
+    width: 100%;
+    grid-template-columns: 290px minmax(0, 1fr) 312px;
+    grid-template-areas: "identity content metrics";
+    gap: 2.15rem;
+    align-items: center;
+  }
+
+  .orb {
+    width: 284px;
+    height: 284px;
+  }
+
+  .content {
+    max-width: 28.5rem;
+    gap: 0.7rem;
+    padding: 0 0.35rem;
+    transform: translateY(-18px);
+  }
+
+  .copy {
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: 0.84rem;
+    line-height: 1.54;
+    font-weight: 500;
+    letter-spacing: 0.004em;
+    color: #1e293b;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, 156px);
+    gap: 8px;
+  }
+
+  .metric {
+    width: 156px;
+    height: 156px;
+    padding: 15px;
+  }
+
+  .metricValue {
+    font-size: 1.45rem;
+  }
+
+  .metricLabel {
+    font-size: 0.58rem;
+    max-width: 104px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metric {
+    transition: none !important;
+  }
+}

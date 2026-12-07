@@ -1,0 +1,61 @@
+/* Curated light pastel color palette for Services cards */
+
+.cardSky {
+  background: linear-gradient(
+    145deg,
+    rgba(191, 224, 255, 0.9) 0%,
+    rgba(220, 239, 255, 0.88) 52%,
+    rgba(202, 226, 255, 0.92) 100%
+  );
+  border-color: rgba(96, 165, 250, 0.48);
+}
+
+.cardMint {
+  background: linear-gradient(
+    145deg,
+    rgba(196, 244, 238, 0.9) 0%,
+    rgba(222, 250, 247, 0.88) 52%,
+    rgba(202, 238, 252, 0.92) 100%
+  );
+  border-color: rgba(45, 212, 191, 0.44);
+}
+
+.cardLavender {
+  background: linear-gradient(
+    145deg,
+    rgba(221, 214, 254, 0.9) 0%,
+    rgba(236, 231, 255, 0.88) 52%,
+    rgba(214, 224, 255, 0.92) 100%
+  );
+  border-color: rgba(167, 139, 250, 0.48);
+}
+
+.cardBlush {
+  background: linear-gradient(
+    145deg,
+    rgba(254, 220, 232, 0.88) 0%,
+    rgba(255, 236, 243, 0.86) 52%,
+    rgba(238, 225, 255, 0.9) 100%
+  );
+  border-color: rgba(244, 114, 182, 0.38);
+}
+
+.cardPeriwinkle {
+  background: linear-gradient(
+    145deg,
+    rgba(204, 218, 255, 0.9) 0%,
+    rgba(226, 234, 255, 0.88) 52%,
+    rgba(218, 222, 255, 0.92) 100%
+  );
+  border-color: rgba(129, 140, 248, 0.48);
+}
+
+.cardCyan {
+  background: linear-gradient(
+    145deg,
+    rgba(186, 234, 254, 0.9) 0%,
+    rgba(218, 244, 255, 0.88) 52%,
+    rgba(198, 235, 252, 0.92) 100%
+  );
+  border-color: rgba(56, 189, 248, 0.48);
+}

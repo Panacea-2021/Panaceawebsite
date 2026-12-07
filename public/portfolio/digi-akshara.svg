@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0c4a6e"/><stop offset="100%" stop-color="#0891b2"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="1000" cy="120" r="200" fill="#22d3ee" opacity="0.15"/>
+  <circle cx="180" cy="680" r="240" fill="#3b82f6" opacity="0.15"/>
+  <!-- tablet device -->
+  <rect x="300" y="180" width="600" height="440" rx="24" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+  <rect x="320" y="200" width="560" height="360" rx="12" fill="rgba(0,0,0,0.25)"/>
+  <!-- video play area -->
+  <circle cx="600" cy="380" r="46" fill="rgba(255,255,255,0.15)" stroke="#22d3ee" stroke-width="3"/>
+  <polygon points="588,360 588,400 622,380" fill="#22d3ee"/>
+  <!-- lesson cards -->
+  <rect x="340" y="220" width="160" height="100" rx="10" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.15)"/>
+  <rect x="340" y="220" width="160" height="60" rx="10" fill="#3b82f6" opacity="0.5"/>
+  <rect x="520" y="220" width="160" height="100" rx="10" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.15)"/>
+  <rect x="520" y="220" width="160" height="60" rx="10" fill="#22d3ee" opacity="0.5"/>
+  <rect x="700" y="220" width="160" height="100" rx="10" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.15)"/>
+  <rect x="700" y="220" width="160" height="60" rx="10" fill="#34d399" opacity="0.5"/>
+  <!-- progress bars -->
+  <rect x="340" y="500" width="540" height="10" rx="5" fill="rgba(255,255,255,0.1)"/>
+  <rect x="340" y="500" width="380" height="10" rx="5" fill="#22d3ee"/>
+  <rect x="340" y="525" width="540" height="10" rx="5" fill="rgba(255,255,255,0.1)"/>
+  <rect x="340" y="525" width="260" height="10" rx="5" fill="#3b82f6"/>
+  <!-- graduation cap icon -->
+  <polygon points="950,260 1030,220 1110,260 1030,300" fill="#fbbf24"/>
+  <rect x="1010" y="300" width="40" height="50" fill="#fbbf24" opacity="0.8"/>
+</svg>
